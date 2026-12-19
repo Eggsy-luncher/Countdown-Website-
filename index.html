@@ -1,0 +1,492 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Global Era RP beta countdown</title>
+<meta name="description" content="Countdown to the Global Era RP beta test on 28 December 2026 at 5:00 PM GMT.">
+<meta property="og:title" content="Global Era RP beta test countdown">
+<meta property="og:description" content="Coming this December. Join us and have fun.">
+<link rel="icon" href="logo.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Inter:wght@400;500;600&display=swap">
+<style>
+html { -webkit-text-size-adjust: 100%; }
+body { margin: 0; }
+img { max-width: 100%; }
+[hidden] { display: none !important; }
+</style>
+<style>
+/* Layout: one hero band, copy and countdown on the left, poster on the right; admin panel opens under the footer. */
+:root {
+  --bg: #0c1424;
+  --surface: #131d31;
+  --surface-2: #19253d;
+  --line: #2a3a58;
+  --fg: #edf1f7;
+  --muted: #a6b3c8;
+  --gold: #f2b92f;
+  --gold-ink: #1b1303;
+  --danger: #ff9a8a;
+  --font-display: 'Barlow Condensed', 'Arial Narrow', Impact, sans-serif;
+  --font-body: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+.wrap {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+header .wrap { padding-block: 20px; display: flex; align-items: center; gap: 14px; }
+header img { width: 48px; height: 48px; object-fit: contain; display: block; }
+.brand { font-family: var(--font-display); font-weight: 700; font-size: 26px; letter-spacing: 0.06em; text-transform: uppercase; }
+.hero { padding-block: 40px 72px; display: flex; flex-wrap: wrap; align-items: center; gap: 56px; }
+.copy { flex: 1 1 460px; min-width: 0; display: flex; flex-direction: column; gap: 28px; }
+.eyebrow { font-size: 13px; font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; color: var(--muted); }
+h1 {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: clamp(48px, 9vw, 92px);
+  line-height: 0.98;
+  text-transform: uppercase;
+  letter-spacing: 0.01em;
+  display: flex; flex-direction: column;
+}
+.gold { color: var(--gold); }
+.silver { color: #d5dae2; }
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .gold { background: linear-gradient(180deg, #ffe9a3 0%, #f2b92f 55%, #c07f0a 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+  .silver { background: linear-gradient(180deg, #ffffff 0%, #c4cad4 55%, #8d95a1 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: transparent; }
+}
+.clock { display: flex; gap: 12px; }
+.tile {
+  flex: 1 1 0; min-width: 0; max-width: 150px;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+  padding: 14px 6px 12px; text-align: center;
+}
+.num { font-family: var(--font-display); font-weight: 700; font-size: clamp(38px, 9vw, 68px); line-height: 1; font-variant-numeric: tabular-nums; }
+.unit { margin-top: 6px; font-size: 12px; font-weight: 600; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.when { display: flex; flex-direction: column; gap: 2px; }
+.when strong { font-weight: 600; font-size: 18px; }
+.when span { color: var(--muted); font-size: 15px; }
+.live { font-family: var(--font-display); font-weight: 700; font-size: clamp(32px, 6vw, 52px); text-transform: uppercase; color: var(--gold); line-height: 1.05; }
+.cta { align-self: flex-start; display: inline-block; background: var(--gold); color: var(--gold-ink); font-weight: 600; text-decoration: none; padding: 13px 26px; border-radius: 8px; }
+.cta:hover { background: #ffd05a; }
+.poster { flex: 1 1 300px; min-width: 0; max-width: 440px; margin-inline: auto; }
+.poster img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 14px; border: 1px solid var(--line); }
+footer { border-top: 1px solid var(--line); }
+footer .wrap { padding-block: 20px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); font-size: 14px; }
+button { font: inherit; }
+.link-btn { background: none; border: 1px solid var(--line); color: var(--muted); padding: 8px 14px; border-radius: 8px; cursor: pointer; }
+.link-btn:hover { color: var(--fg); border-color: var(--muted); }
+:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+#splash {
+  position: fixed; inset: 0; z-index: 100; background: var(--bg);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  padding: max(24px, env(safe-area-inset-top, 0px)) max(16px, env(safe-area-inset-right, 0px)) max(24px, env(safe-area-inset-bottom, 0px)) max(16px, env(safe-area-inset-left, 0px));
+  text-align: center;
+  animation: splash-out 0.7s ease 2.6s forwards;
+}
+#splash img { width: clamp(110px, 26vw, 170px); height: auto; display: block; animation: splash-in 0.9s ease both; }
+#splash .hello { font-size: 13px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); animation: splash-in 0.9s ease 0.25s both; }
+#splash .title { font-family: var(--font-display); font-weight: 700; text-transform: uppercase; font-size: clamp(40px, 10vw, 84px); line-height: 1; margin: 0; animation: splash-in 0.9s ease 0.45s both; }
+#splash .bar { width: min(220px, 60vw); height: 3px; border-radius: 3px; background: var(--line); overflow: hidden; }
+#splash .bar i { display: block; height: 100%; width: 100%; background: var(--gold); transform-origin: left; animation: splash-bar 2.5s linear both; }
+@keyframes splash-in { from { opacity: 0; transform: translateY(14px) scale(0.97); } to { opacity: 1; transform: none; } }
+@keyframes splash-bar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+@keyframes splash-out { from { opacity: 1; visibility: visible; } to { opacity: 0; visibility: hidden; } }
+@media (prefers-reduced-motion: reduce) {
+  #splash { animation: splash-out 0.01s linear 1.6s forwards; }
+  #splash img, #splash .hello, #splash .title, #splash .bar i { animation: none; }
+  #splash .bar i { transform: none; }
+}
+#bubbles { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+header, main, footer, #admin { position: relative; z-index: 1; }
+#admin { border-top: 1px solid var(--line); background: var(--surface); }
+#admin .wrap { padding-block: 32px 40px; display: flex; flex-direction: column; gap: 18px; max-width: 640px; margin-inline: auto; }
+#admin h2 { margin: 0; font-family: var(--font-display); font-size: 32px; text-transform: uppercase; letter-spacing: 0.04em; }
+#admin p { margin: 0; color: var(--muted); font-size: 15px; }
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field label { font-size: 14px; font-weight: 600; }
+.field input { font: inherit; color: var(--fg); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 11px 12px; min-width: 0; width: 100%; }
+.row { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; }
+.save { background: var(--gold); color: var(--gold-ink); font-weight: 600; border: 0; padding: 12px 24px; border-radius: 8px; cursor: pointer; }
+.save:disabled { opacity: 0.6; cursor: default; }
+#status { font-size: 14px; color: var(--muted); }
+#status.err { color: var(--danger); }
+</style>
+</head>
+<body>
+<canvas id="bubbles" aria-hidden="true"></canvas>
+
+<div id="splash" role="status" aria-label="Welcome to Global Era RP">
+  <img src="logo.png" alt="">
+  <div class="hello">Welcome to</div>
+  <h2 class="title"><span class="gold">Global Era RP</span></h2>
+  <div class="bar" aria-hidden="true"><i></i></div>
+</div>
+
+<header>
+  <div class="wrap">
+    <img src="logo.png" alt="Global Era RP logo">
+    <div class="brand">Global Era RP</div>
+  </div>
+</header>
+
+<main class="wrap hero">
+  <div class="copy">
+    <div class="eyebrow">Coming this December</div>
+    <h1><span class="gold">Global Era RP</span><span class="silver">Beta test</span></h1>
+    <div id="counting" style="display:flex;flex-direction:column;gap:28px">
+      <div class="clock" role="timer" aria-label="Time until the beta test starts">
+        <div class="tile"><div class="num" id="d">--</div><div class="unit">Days</div></div>
+        <div class="tile"><div class="num" id="h">--</div><div class="unit">Hours</div></div>
+        <div class="tile"><div class="num" id="m">--</div><div class="unit">Minutes</div></div>
+        <div class="tile"><div class="num" id="s">--</div><div class="unit">Seconds</div></div>
+      </div>
+    </div>
+    <div id="started" class="live" hidden>The beta test is live</div>
+    <div class="when">
+      <strong id="when-utc">&nbsp;</strong>
+      <span id="when-local" hidden></span>
+    </div>
+    <a class="cta" id="invite" href="#" hidden target="_blank" rel="noopener noreferrer">Join the community</a>
+  </div>
+  <div class="poster">
+    <img src="poster.jpg" alt="Global Era RP beta test poster: two characters standing in a night-time city street">
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>Global Era RP. Join us and have fun.</div>
+    <button type="button" class="link-btn" id="admin-toggle" aria-expanded="false" aria-controls="admin">Admin</button>
+  </div>
+</footer>
+
+<section id="admin" hidden>
+  <div class="wrap">
+    <h2>Admin</h2>
+    <p id="admin-note"></p>
+    <form id="gate" hidden>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="field">
+          <label for="pw">Admin password</label>
+          <input type="password" id="pw" autocomplete="off" required>
+        </div>
+        <div class="row">
+          <button type="submit" class="save">Unlock</button>
+          <span id="gate-status" role="status"></span>
+        </div>
+      </div>
+    </form>
+    <form id="admin-form" hidden>
+      <div style="display:flex;flex-direction:column;gap:18px">
+        <div class="field">
+          <label for="when-input">Beta test start (your local time)</label>
+          <input type="datetime-local" id="when-input" required>
+        </div>
+        <div class="field">
+          <label for="invite-input">Invite link (optional, must start with https://)</label>
+          <input type="url" id="invite-input" placeholder="https://" autocomplete="off">
+        </div>
+        <div class="row">
+          <button type="submit" class="save" id="save">Save changes</button>
+          <span id="status" role="status"></span>
+        </div>
+      </div>
+    </form>
+  </div>
+</section>
+
+<script>
+(function () {
+  var DEFAULTS = { launchAt: '2026-12-28T17:00:00Z', inviteUrl: '' };
+  var cfg = { launchAt: DEFAULTS.launchAt, inviteUrl: DEFAULTS.inviteUrl };
+  var timer = null;
+  var adminPw = '';
+  var $ = function (id) { return document.getElementById(id); };
+
+  function clean(j) {
+    var out = { launchAt: DEFAULTS.launchAt, inviteUrl: '' };
+    if (j && typeof j.launchAt === 'string' && !isNaN(new Date(j.launchAt).getTime())) out.launchAt = new Date(j.launchAt).toISOString();
+    if (j && typeof j.inviteUrl === 'string' && /^https:\/\//i.test(j.inviteUrl.trim())) out.inviteUrl = j.inviteUrl.trim();
+    return out;
+  }
+  function pad(n, w) { n = String(n); while (n.length < (w || 2)) n = '0' + n; return n; }
+
+  function renderStatic() {
+    var t = new Date(cfg.launchAt);
+    var dateUtc = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(t);
+    var timeUtc = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZone: 'UTC' }).format(t);
+    $('when-utc').textContent = dateUtc + ' at ' + timeUtc + ' GMT';
+    var local = $('when-local');
+    if (t.getTimezoneOffset() !== 0) {
+      var ld = new Intl.DateTimeFormat('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }).format(t);
+      var lt = new Intl.DateTimeFormat('en-US', { hour: 'numeric', minute: '2-digit', timeZoneName: 'short' }).format(t);
+      local.textContent = 'In your time zone: ' + ld + ', ' + lt;
+      local.hidden = false;
+    } else {
+      local.hidden = true;
+    }
+    var inv = $('invite');
+    if (cfg.inviteUrl) { inv.href = cfg.inviteUrl; inv.hidden = false; } else { inv.hidden = true; }
+  }
+
+  function tick() {
+    var diff = new Date(cfg.launchAt).getTime() - Date.now();
+    if (diff <= 0) {
+      $('counting').hidden = true;
+      $('started').hidden = false;
+      if (timer) { clearInterval(timer); timer = null; }
+      return;
+    }
+    $('counting').hidden = false;
+    $('started').hidden = true;
+    var secs = Math.floor(diff / 1000);
+    $('d').textContent = pad(Math.floor(secs / 86400));
+    $('h').textContent = pad(Math.floor(secs % 86400 / 3600));
+    $('m').textContent = pad(Math.floor(secs % 3600 / 60));
+    $('s').textContent = pad(secs % 60);
+  }
+
+  function render() {
+    renderStatic();
+    if (timer) clearInterval(timer);
+    tick();
+    timer = setInterval(tick, 1000);
+  }
+
+  function toLocalInput(iso) {
+    var d = new Date(iso);
+    return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()) + 'T' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+
+  function setStatus(msg, isErr) {
+    var s = $('status');
+    s.textContent = msg;
+    s.className = isErr ? 'err' : '';
+  }
+
+  // Load the saved date from the server. Everyone reads the same value, and open pages re-check every minute.
+  function loadConfig(first) {
+    return fetch('/api/config', { cache: 'no-store' })
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) {
+        if (!j) return;
+        var next = clean(j);
+        if (first || next.launchAt !== cfg.launchAt || next.inviteUrl !== cfg.inviteUrl) {
+          cfg = next;
+          render();
+        }
+      })
+      .catch(function () {});
+  }
+  loadConfig(true).then(function () { if (!timer) render(); });
+  setInterval(function () { if (!document.hidden) loadConfig(false); }, 60000);
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) loadConfig(false); });
+
+  // Admin panel: the password is checked by the server, never in this page.
+  var toggle = $('admin-toggle'), panel = $('admin'), form = $('admin-form'), note = $('admin-note');
+  var gate = $('gate'), gs = $('gate-status');
+
+  function api(payload) {
+    return fetch('/api/config', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(payload)
+    }).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) { return { status: r.status, body: j }; });
+    });
+  }
+
+  function showAdmin() {
+    if (!adminPw) {
+      form.hidden = true;
+      gate.hidden = false;
+      note.textContent = 'Enter the admin password to continue.';
+      gs.textContent = '';
+      $('pw').value = '';
+      $('pw').focus();
+      return;
+    }
+    gate.hidden = true;
+    form.hidden = false;
+    note.textContent = 'Change when the countdown ends. The new time reaches every visitor as soon as you save.';
+    $('when-input').value = toLocalInput(cfg.launchAt);
+    $('invite-input').value = cfg.inviteUrl;
+    setStatus('', false);
+  }
+
+  toggle.addEventListener('click', function () {
+    var open = panel.hidden;
+    panel.hidden = !open;
+    toggle.setAttribute('aria-expanded', String(open));
+    if (open) showAdmin();
+  });
+
+  gate.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var pw = $('pw').value;
+    var btn = gate.querySelector('button');
+    btn.disabled = true;
+    gs.className = '';
+    gs.textContent = 'Checking\u2026';
+    api({ action: 'check', password: pw }).then(function (res) {
+      btn.disabled = false;
+      if (res.status === 200) {
+        adminPw = pw;
+        $('pw').value = '';
+        showAdmin();
+      } else if (res.status === 401) {
+        gs.className = 'err';
+        gs.textContent = 'Wrong password. Try again.';
+        $('pw').select();
+      } else if (res.body && res.body.error === 'password_not_configured') {
+        gs.className = 'err';
+        gs.textContent = 'The admin password has not been set on the server yet.';
+      } else {
+        gs.className = 'err';
+        gs.textContent = 'Could not reach the server. Try again.';
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      gs.className = 'err';
+      gs.textContent = 'Could not reach the server. Try again.';
+    });
+  });
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var v = $('when-input').value;
+    var d = new Date(v);
+    if (!v || isNaN(d.getTime())) { setStatus('Pick a valid date and time.', true); return; }
+    var inv = $('invite-input').value.trim();
+    if (inv && !/^https:\/\//i.test(inv)) { setStatus('The invite link must start with https://', true); return; }
+    var btn = $('save');
+    btn.disabled = true;
+    setStatus('Saving\u2026', false);
+    api({ password: adminPw, launchAt: d.toISOString(), inviteUrl: inv }).then(function (res) {
+      btn.disabled = false;
+      if (res.status === 200) {
+        cfg = clean(res.body);
+        render();
+        setStatus('Saved. Visitors see the new time within a minute.', false);
+      } else if (res.status === 401) {
+        adminPw = '';
+        showAdmin();
+        gs.className = 'err';
+        gs.textContent = 'Your session ended. Enter the password again.';
+      } else if (res.body && res.body.error === 'storage_unavailable') {
+        setStatus('The storage database is not connected yet. See the setup steps.', true);
+      } else {
+        setStatus('Could not save. Try again in a moment.', true);
+      }
+    }).catch(function () {
+      btn.disabled = false;
+      setStatus('Could not reach the server. Try again.', true);
+    });
+  });
+})();
+</script>
+
+<script>
+/* Floating gold bubbles behind the page. Static when the viewer prefers reduced motion. */
+(function () {
+  var c = document.getElementById('bubbles');
+  if (!c || !c.getContext) return;
+  var ctx = c.getContext('2d');
+  var w = 0, h = 0, dpr = 1, bubbles = [], raf = 0, last = 0;
+  var mq = window.matchMedia ? window.matchMedia('(prefers-reduced-motion: reduce)') : { matches: false };
+
+  function rand(a, b) { return a + Math.random() * (b - a); }
+
+  function make(initial) {
+    var r = rand(4, 30);
+    if (Math.random() < 0.14) r = rand(38, 74);
+    return {
+      x: rand(0, w),
+      y: initial ? rand(0, h) : h + r + rand(0, 120),
+      r: r,
+      vy: rand(14, 42),
+      amp: rand(6, 26),
+      freq: rand(0.25, 0.8),
+      phase: rand(0, 6.283),
+      a: r > 36 ? rand(0.10, 0.22) : rand(0.18, 0.46),
+      t: 0
+    };
+  }
+
+  function setup() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    c.width = Math.round(w * dpr);
+    c.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.max(18, Math.min(46, Math.round(w * h / 26000)));
+    bubbles = [];
+    for (var i = 0; i < n; i++) bubbles.push(make(true));
+    draw();
+  }
+
+  function drawBubble(b) {
+    var x = b.x + Math.sin(b.t * b.freq + b.phase) * b.amp;
+    var y = b.y;
+    var g = ctx.createRadialGradient(x - b.r * 0.35, y - b.r * 0.35, b.r * 0.05, x, y, b.r);
+    g.addColorStop(0, 'rgba(255,233,163,' + (b.a * 0.95) + ')');
+    g.addColorStop(0.55, 'rgba(242,185,47,' + (b.a * 0.45) + ')');
+    g.addColorStop(1, 'rgba(192,127,10,' + (b.a * 0.12) + ')');
+    ctx.beginPath();
+    ctx.arc(x, y, b.r, 0, 6.2832);
+    ctx.fillStyle = g;
+    ctx.fill();
+    ctx.lineWidth = 1;
+    ctx.strokeStyle = 'rgba(255,214,110,' + (b.a * 0.55) + ')';
+    ctx.stroke();
+  }
+
+  function draw() {
+    ctx.clearRect(0, 0, w, h);
+    for (var i = 0; i < bubbles.length; i++) drawBubble(bubbles[i]);
+  }
+
+  function frame(ts) {
+    var dt = last ? Math.min((ts - last) / 1000, 0.1) : 0;
+    last = ts;
+    for (var i = 0; i < bubbles.length; i++) {
+      var b = bubbles[i];
+      b.y -= b.vy * dt;
+      b.t += dt;
+      if (b.y < -b.r * 2) bubbles[i] = make(false);
+    }
+    draw();
+    raf = requestAnimationFrame(frame);
+  }
+
+  function start() {
+    cancelAnimationFrame(raf);
+    last = 0;
+    if (mq.matches) { draw(); return; }
+    raf = requestAnimationFrame(frame);
+  }
+
+  window.addEventListener('resize', function () { setup(); start(); });
+  if (mq.addEventListener) mq.addEventListener('change', start);
+  setup();
+  start();
+})();
+</script>
+</body>
+</html>
